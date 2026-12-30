@@ -1,22 +1,13 @@
-
-
 services:
   dashboard-crypto:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     container_name: dashboard-crypto
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     env_file:
-      - .env
+      - path: .env
+        required: false
     volumes:
       - ./:/app
-    command: flask run --host=0.0.0.0 --port=5000
-
-
-
-
-
-
-  
+    # Développement : rechargement automatique du code
+    command: flask run --host=0.0.0.0 --port=5000 --reload
